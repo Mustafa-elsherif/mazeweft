@@ -1,4 +1,4 @@
-# 🧩 Maze Solver AI — CET251 Course Project
+# 🧩 Maze Solver AI - CET251 Course Project
 
 **El Sewedy University of Technology**
 
@@ -8,12 +8,12 @@ A game agent that escapes a maze faster and smarter using AI search algorithms a
 
 ## 👥 Team Members
 
-| Person   | Role                             |
+| Person | Role |
 | -------- | -------------------------------- |
-| Person 1 | Maze & Environment Engineer      |
-| Person 2 | Search Algorithms Developer      |
-| Person 3 | Agent & Simulation Controller    |
-| Person 4 | Visualization & UI               |
+| Person 1 | Maze & Environment Engineer |
+| Person 2 | Search Algorithms Developer |
+| Person 3 | Agent & Simulation Controller |
+| Person 4 | Visualization & UI |
 | Person 5 | AI Enhancement (Risk Prediction) |
 
 ---
@@ -64,10 +64,10 @@ maze-solver-ai/
 
 ## 🧠 AI Concepts Used
 
-* **BFS** — Shortest path guaranteed
-* **DFS** — Deep exploration
-* **A*** — Optimal path with Manhattan heuristic
-* **ML Risk Prediction** — Decision Tree (scikit-learn) predicts danger probability per cell
+* **BFS** - Shortest path guaranteed
+* **DFS** - Deep exploration
+* **A*** - Optimal path with Manhattan heuristic
+* **ML Risk Prediction** - Decision Tree (scikit-learn) predicts danger probability per cell
 
 ---
 

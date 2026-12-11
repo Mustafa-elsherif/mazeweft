@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Mazeweft · Pathfinding laboratory</title>
+    <meta
+      name="description"
+      content="Draw a weighted maze and replay six search algorithms in your browser."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1><img width="40" height="40" src="mark.svg" alt="" />Mazeweft</h1>
+        <span>Pathfinding laboratory</span>
+      </div>
+      <div>
+        <button id="import">Import</button
+        ><input
+          hidden
+          id="file"
+          aria-label="Import Mazeweft JSON"
+          type="file"
+          accept=".json,application/json"
+        /><button id="export">Export</button
+        ><a href="https://github.com/Mustafa-elsherif/mazeweft">Source ↗</a>
+      </div>
+    </header>
+    <main>
+      <form id="scenario">
+        <label
+          >Scenario<select id="kind">
+            <option value="weave">Woven maze</option>
+            <option value="open">Open field</option>
+            <option value="weighted">Weighted field</option>
+            <option value="dense">Dense walls</option>
+            <option value="sealed">Sealed goal</option>
+          </select></label
+        >
+        <label
+          >Size<select id="size">
+            <option>15 × 11</option>
+            <option selected>31 × 19</option>
+            <option>51 × 31</option>
+            <option>101 × 61</option>
+          </select></label
+        >
+        <label
+          >Seed<input
+            type="number"
+            min="0"
+            max="4294967295"
+            required
+            id="seed"
+            value="42"
+        /></label>
+        <button id="generate">Generate</button><span id="origin"></span>
+      </form>
+      <div id="error" role="alert"></div>
+      <section class="workspace" aria-label="Experiment">
+        <div class="board">
+          <div class="tools" role="group" aria-label="Drawing tool">
+            <button data-tool="0" aria-pressed="true">Wall</button
+            ><button data-tool="1" aria-pressed="false">Erase</button
+            ><button data-tool="6" aria-pressed="false">Trap +5</button
+            ><button data-tool="start" aria-pressed="false">Start</button
+            ><button data-tool="goal" aria-pressed="false">Goal</button>
+          </div>
+          <div id="field">
+            <canvas
+              tabindex="0"
+              id="grid"
+              aria-label="Editable maze"
+              aria-describedby="help cursor"
+              role="application"
+              >Select a tool and use the arrow keys and Space to edit.</canvas
+            >
+          </div>
+          <div id="legend">
+            <span>■ Wall</span><span>▨ Trap</span><span>◆ Frontier</span
+            ><span>● Expanded</span><span>━ Path</span
+            ><span>S Start · G Goal</span>
+          </div>
+          <div id="cursor" role="status"></div>
+        </div>
+        <aside>
+          <label>Search algorithm<select id="algorithm"></select></label>
+          <p id="explain"></p>
+          <div class="controls">
+            <button id="play">Play</button><button id="step">Step</button
+            ><button id="reset">Reset</button>
+          </div>
+          <label id="speedLabel"
+            >Speed<select id="speed">
+              <option value="5">5 / sec</option>
+              <option value="50" selected>50 / sec</option>
+              <option value="300">300 / sec</option>
+              <option value="1500">1,500 / sec</option>
+              <option value="0">Instant</option>
+            </select></label
+          >
+          <div class="status" role="status" id="status"></div>
+          <progress id="progress" aria-label="Search replay"></progress>
+          <dl>
+            <div>
+              <dt>Moves</dt>
+              <dd id="moves"></dd>
+            </div>
+            <div>
+              <dt>Path cost</dt>
+              <dd id="cost"></dd>
+            </div>
+            <div>
+              <dt>Expanded</dt>
+              <dd id="expanded"></dd>
+            </div>
+            <div>
+              <dt>Discovered</dt>
+              <dd id="discovered"></dd>
+            </div>
+            <div>
+              <dt>Frontier</dt>
+              <dd id="frontier"></dd>
+            </div>
+            <div>
+              <dt>Search time</dt>
+              <dd id="ms"></dd>
+            </div>
+          </dl>
+          <button id="compare">Compare all six</button>
+        </aside>
+      </section>
+      <section id="results" hidden>
+        <h2>Same grid, six searches</h2>
+        <p>
+          Choose a method in the table to inspect its path. Times exclude
+          playback and rendering. Peak counts unique frontier cells.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Search</th>
+              <th>Moves</th>
+              <th>Cost</th>
+              <th>Expanded</th>
+              <th>Discovered</th>
+              <th>Peak</th>
+              <th>Time (ms)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <details id="help">
+        <summary>Editing, replay and costs</summary>
+        <p>
+          Select a tool, then click or drag. With the board focused, move with
+          the arrow keys and use Space to apply. Move the start or goal onto an
+          open cell. Edits cancel replay. Reset clears search progress and keeps
+          the map. Generate replaces the map. Export saves its exact layout as
+          JSON.
+        </p>
+        <p>
+          Move horizontally or vertically for 1 per move, plus 5 when entering a
+          striped trap. The start is free. Expanded cells have been removed from
+          the frontier. Discovered includes both expanded and waiting cells. The
+          path appears at the end. Instant playback is the default with reduced
+          motion.
+        </p>
+      </details>
+      <noscript>Enable JavaScript to edit and solve mazes.</noscript>
+    </main>
+  </body>
+</html>

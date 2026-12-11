@@ -1,5 +1,7 @@
 # Mazeweft
 
+[Open the pathfinding laboratory](https://mustafa-elsherif.github.io/mazeweft/)
+
 **See the cost of a shortcut.** Edit a maze, replay a real search one expansion at a time and compare six algorithms on the same terrain. Built for students and instructors exploring how path length differs from traversal cost.
 
 ![Mazeweft showing the A* path and remaining frontier on a seeded maze](assets/1440.png)

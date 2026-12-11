@@ -1,6 +1,8 @@
+<img src="docs/visuals/logo.svg" width="290" alt="Mazeweft">
+
 # Mazeweft
 
-[Open the pathfinding laboratory](https://mustafa-elsherif.github.io/mazeweft/)
+[Open the pathfinding laboratory](https://mustafa-elsherif.github.io/mazeweft/) · [Version 1.0.0](https://github.com/Mustafa-elsherif/mazeweft/releases/tag/v1.0.0)
 
 **See the cost of a shortcut.** Edit a maze, replay a real search one expansion at a time and compare six algorithms on the same terrain. Built for students and instructors exploring how path length differs from traversal cost.
 
@@ -14,6 +16,10 @@
 2. Select **Compare all six**. Breadth-first search crosses the trap in two moves at cost 7. Dijkstra and A* take four moves at cost 4.
 3. Choose a row to display its path. Reset and step through the expansion order, or play at a chosen speed. A diamond marks a waiting cell, a blue tile an expansion and the coral line the final path. The comparison remains available until the map changes.
 4. Drag to draw or erase. For keyboard editing, focus the board and use arrows and Space. Export JSON to share the exact layout, including edits. Seed, scenario and dimensions reproduce generated maps. Course presets have fixed layouts.
+
+![Two moves through the trap cost seven. Four steps on ordinary floor cost four.](docs/visuals/shortcut.svg)
+
+<img src="docs/visuals/workflow.svg" width="480" alt="Edit a board, run six searches, select and step through a result, then export the grid.">
 
 ## What the searches guarantee
 
@@ -30,15 +36,11 @@ One move goes north, south, east or west. Entering a floor costs 1 and entering 
 
 The goal distance changes by at most one per move, and every step costs at least one. Manhattan distance is therefore consistent and admissible. The cost searches relax better paths in a binary heap and skip stale entries. Ties in A* favor lower remaining distance, then insertion order. Equal-cost paths may differ in length. Bidirectional BFS uses the symmetric connectivity of the grid and ignores costs. It stops on the first crossing in the current layer, when all earlier layers have already been checked.
 
-```mermaid
-flowchart LR
-  G[Seed or course preset] --> M[Grid and editor]
-  J[Validated JSON] --> M
-  M --> S[Search and trace]
-  S --> C[Comparison table]
-  S --> R[Replay position]
-  R --> V[Canvas and counters]
-```
+For *V* cells on a four-neighbor grid, there are at most *4V* directed edges. Queue and stack traversals run in O(V) time. Binary heap searches take O(V log V) time in the worst case. The board, predecessors and recorded events require O(V) space because each expansion can add at most four neighbors.
+
+## Why playback speed cannot change the result
+
+<img src="docs/visuals/architecture.svg" width="480" alt="A bounded grid feeds the search engine. It returns metrics and an expansion trace for the Canvas replay clock.">
 
 The pure JavaScript engine records one event per expansion, including any newly discovered cells. Replay uses a typed array and a frame clock. A cell enters the frontier only once, even if its tentative cost improves. Peak frontier tracks unique waiting cells, a workload indicator rather than process memory. The path is reconstructed from predecessors. Animation, DOM updates and canvas rendering are outside the timer. A reset or edit cancels the next frame. Reduced motion starts at instant speed.
 

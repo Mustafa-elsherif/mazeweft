@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="202" viewBox="0 0 460 202" role="img">
+<title>Two ways across the same board</title>
+<defs>
+ <g id="board">
+ <rect width="180" height="120" fill="#243c58"/>
+ <rect x="60" width="60" height="60" fill="#853f2e"/>
+ <path d="M60 0v120M120 0v120M0 60h180" stroke="#d3e3ee"/>
+ <circle cx="30" cy="30" r="8" fill="#7ce5f1"/>
+ <circle cx="150" cy="30" r="8" fill="#ff8966"/>
+ <text x="90" y="21" fill="white">6</text>
+ </g>
+</defs>
+<rect width="460" height="202" fill="#152842"/>
+<g text-anchor="middle" font-family="Arial, sans-serif" font-size="17">
+<use href="#board" x="25" y="16"/><use href="#board" x="255" y="16"/>
+<path d="M55 46H175 M285 46V106H405V46" fill="none" stroke="white" stroke-width="4"/>
+<g fill="white"><text x="115" y="162">Breadth-first</text><text x="345" y="162">A* and Dijkstra</text></g>
+<g fill="#7ce5f1"><text x="115" y="186">2 moves · cost 7</text><text x="345" y="186">4 moves · cost 4</text></g>
+</g></svg>

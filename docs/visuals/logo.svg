@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 100" width="376" height="100" role="img">
+<title>Mazeweft</title>
+<rect width="376" height="100" rx="8" fill="#e7f4fa"/>
+<g font-family="Arial, sans-serif">
+<svg width="68" height="68" x="16" y="16" viewBox="0 0 48 48"><rect width="48" height="48" rx="3" fill="#152842"/><path d="M5 38V6H42V31H30V17H17V42H42" fill="none" stroke="#7ce5f1" stroke-width="5"/><circle cx="5" cy="40" r="4" fill="#ff8966"/></svg><text x="99" y="68" font-size="52" font-weight="700" fill="#152842">Mazeweft</text>
+
+</g>
+</svg>
